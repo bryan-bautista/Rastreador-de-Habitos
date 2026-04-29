@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HabitFlow - Gestor de Hábitos
 
-## Getting Started
+**HabitFlow** es una aplicación web moderna diseñada para ayudarte a crear y mantener buenos hábitos diarios. Permite a los usuarios registrarse, crear una lista de hábitos personalizados y marcarlos como completados cada día.
 
-First, run the development server:
+## URL de la Aplicación Desplegada
+*(Nota para el estudiante: Reemplaza esta URL con el enlace de tu despliegue en Vercel una vez publicado)*
+- **[https://tu-proyecto.vercel.app](https://tu-proyecto.vercel.app)**
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Stack Tecnológico Requerido
+Este proyecto cumple con los requisitos del curso aplicando un stack moderno:
+- **v0.dev / React (Next.js App Router)**: La interfaz fue inspirada en diseños generados por IA (v0) y construida con Tailwind CSS para una apariencia premium (glassmorphism, animaciones suaves, tema oscuro).
+- **Vercel**: Preparado para ser desplegado fácilmente en la plataforma Vercel como infraestructura serverless.
+- **Supabase**: Se utiliza para la base de datos (PostgreSQL) y Autenticación de usuarios.
+  - Se implementan dos tablas relacionadas: `habits` y `habit_logs` (con clave foránea).
+  - Autenticación mediante Email/Contraseña.
+  - Row Level Security (RLS) habilitado para que la información de cada usuario sea privada.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Instrucciones para el Profesor / Evaluador
+Para probar este proyecto en local:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Clonar el repositorio**:
+   ```bash
+   git clone <tu-url-de-github>
+   cd habit-tracker
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. **Instalar dependencias**:
+   ```bash
+   npm install
+   ```
 
-## Learn More
+3. **Configurar Variables de Entorno**:
+   Crea un archivo `.env.local` en la raíz del proyecto y agrega tus claves de Supabase:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=tu_url_de_supabase
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=tu_anon_key_de_supabase
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+4. **Configurar Base de Datos (Supabase)**:
+   Ejecuta el código SQL contenido en el archivo `supabase.sql` en el SQL Editor de tu proyecto en Supabase para crear las tablas necesarias (`habits` y `habit_logs`) y establecer sus políticas de seguridad (RLS).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+5. **Iniciar la aplicación**:
+   ```bash
+   npm run dev
+   ```
+   Abre [http://localhost:3000](http://localhost:3000) en el navegador.
